@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Assistive Touch AI",
+  "version": "1.0.0",
+  "description": "Floating AI actions on any page — summarise, simplify, ask, and read aloud. Bring your own OpenRouter key.",
+  "background": {
+    "service_worker": "dist/background.js",
+    "type": "module"
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["https://openrouter.ai/*"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["dist/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "dist/options.html",
+    "open_in_tab": true
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "assistive-touch-ai-widget@michaelpocress.com",
+      "strict_min_version": "115.0"
+    }
+  }
+}

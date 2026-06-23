@@ -1,0 +1,332 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.widget-root {
+  position: fixed;
+  z-index: 2147483647;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  user-select: none;
+}
+
+/* FAB — iOS Assistive Touch look: translucent gray ring with darker inner dot */
+.fab {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 28%,
+    rgba(210, 210, 216, 0.95),
+    rgba(150, 150, 158, 0.86) 72%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.fab:hover {
+  transform: scale(1.06);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+.fab:active {
+  cursor: grabbing;
+}
+
+.fab-inner {
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 30%, #2c2c30, #161618 78%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.fab-icon {
+  width: 22px;
+  height: 22px;
+  color: #ffffff;
+}
+
+/* Action panel — 2x2 grid of action tiles inside a rounded square */
+.panel-actions {
+  width: 200px;
+  padding: 12px;
+}
+
+.panel-close-corner {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(63, 63, 70, 0.85);
+  border: none;
+  cursor: pointer;
+  color: #d4d4d8;
+  font-size: 13px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+  padding: 0;
+}
+
+.panel-close-corner:hover {
+  background: #52525b;
+  color: #ffffff;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.action-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 10px 4px;
+  border-radius: 10px;
+  transition: background 0.15s;
+}
+
+.action-tile:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.action-tile-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #27272a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  transition: background 0.15s, transform 0.1s;
+  font-variant-emoji: text;
+}
+
+.action-tile:hover .action-tile-icon {
+  background: #3f3f46;
+  transform: scale(1.05);
+}
+
+.action-tile-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #d4d4d8;
+}
+
+/* Panel */
+.panel {
+  position: absolute;
+  bottom: 56px;
+  right: 0;
+  width: 264px;
+  background: rgba(24, 24, 27, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  animation: panel-in 0.15s ease-out;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px 9px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.panel-header-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #a1a1aa;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.panel-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #71717a;
+  font-size: 18px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  transition: color 0.1s;
+  padding: 0;
+}
+
+.panel-close:hover {
+  color: #ffffff;
+}
+
+.panel-result {
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #e4e4e7;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  max-height: 210px;
+  overflow-y: auto;
+}
+
+.panel-error {
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #f87171;
+  line-height: 1.5;
+}
+
+.panel-input {
+  display: block;
+  width: calc(100% - 28px);
+  margin: 10px 14px 4px;
+  background: #27272a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  color: #e4e4e7;
+  font-size: 13px;
+  font-family: inherit;
+  padding: 7px 10px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.panel-input:focus {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.panel-input::placeholder {
+  color: #52525b;
+}
+
+.panel-submit {
+  display: inline-block;
+  margin: 8px 14px 12px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: #ffffff;
+  color: #18181b;
+  transition: background 0.1s;
+}
+
+.panel-submit:hover {
+  background: #e4e4e7;
+}
+
+.panel-back {
+  display: inline-block;
+  margin: 0 14px 12px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: #27272a;
+  color: #a1a1aa;
+  transition: background 0.1s, color 0.1s;
+}
+
+.panel-back:hover {
+  background: #3f3f46;
+  color: #ffffff;
+}
+
+/* Loading */
+.panel-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 14px;
+}
+
+.panel-loading-text {
+  font-size: 13px;
+  color: #a1a1aa;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Reading / action controls (pause / stop / back / open-settings rows) */
+.reading-controls {
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.reading-controls .panel-submit,
+.reading-controls .panel-back {
+  margin: 0;
+}
+
+.panel-message {
+  padding: 8px 14px 4px;
+  font-size: 13px;
+  color: #d4d4d8;
+  line-height: 1.55;
+}

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+release/
+
+# Internal review notes — not intended for the public repo
+docs/REVIEW-CONTEXT.md
