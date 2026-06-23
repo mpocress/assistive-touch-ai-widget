@@ -1,5 +1,7 @@
 # Assistive Touch AI Widget
 
+[![CI](https://github.com/mpocress/assistive-touch-ai-widget/actions/workflows/ci.yml/badge.svg)](https://github.com/mpocress/assistive-touch-ai-widget/actions/workflows/ci.yml)
+
 > Floating AI actions on any webpage — summarise, simplify, ask, and read aloud. Cross-browser. Bring your own OpenRouter API key.
 
 ![Widget preview](docs/preview.png)
